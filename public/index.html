@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fen-B'Aid - Emergency Accident Reporter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="user-app">
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i class="fas fa-shield-alt"></i>
+        <span>Fen-B'Aid</span>
+      </div>
+      <p class="tagline">Emergency Accident Reporter</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainScreen">
+      <div class="status-card">
+        <div class="status-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <h2>Your Location</h2>
+        <p id="locationStatus">Detecting your position...</p>
+        <div class="coordinates" id="coordinatesDisplay">
+          <span id="latDisplay">--</span>, <span id="lngDisplay">--</span>
+        </div>
+      </div>
+
+      <div class="action-area">
+        <button class="emergency-btn" id="reportBtn">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span>REPORT ACCIDENT / ASK FOR HELP</span>
+        </button>
+        <p class="helper-text">Tap only in case of real emergency</p>
+      </div>
+    </main>
+
+    <!-- Confirmation Screen -->
+    <div class="confirm-screen hidden" id="confirmScreen">
+      <div class="pulse-ring"></div>
+      <i class="fas fa-radiation warning-icon"></i>
+      <h2>SENDING ALERT...</h2>
+      <p>Alert will be sent in <span id="countdown">5</span> seconds</p>
+      <div class="confirm-details">
+        <p><i class="fas fa-hospital"></i> Nearest: <span id="assignedHospital">City General Hospital</span></p>
+        <p><i class="fas fa-phone"></i> Contact: <span id="assignedPhone">+1-555-0101</span></p>
+      </div>
+      <div class="confirm-actions">
+        <button class="cancel-btn" id="cancelBtn">
+          <i class="fas fa-times"></i> CANCEL
+        </button>
+      </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success-screen hidden" id="successScreen">
+      <i class="fas fa-check-circle"></i>
+      <h2>ALERT SENT!</h2>
+      <p>Emergency services have been notified</p>
+      <div class="assigned-team">
+        <h3>Assigned Response Team</h3>
+        <div class="team-card">
+          <i class="fas fa-ambulance"></i>
+          <div class="team-info">
+            <h4 id="teamName">City General Hospital</h4>
+            <p id="teamPhone">+1-555-0101</p>
+          </div>
+        </div>
+      </div>
+      <button class="reset-btn" id="resetBtn">Report Another Emergency</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.1/socket.io.js"></script>
+  <script src="js/client.js"></script>
+</body>
+</html>
