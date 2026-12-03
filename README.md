@@ -4,9 +4,11 @@ Fen-B'Aid : A demo website for accident reporting. Initialized as a final year p
 
 **Directions to Use the project**
 Directly save all files in local storage ---
+    
+                                           
                                            |
                                            |
-    commit the files as follows in the given repository respectively.
+    Save the files as follows in the given repository respectively.
     main files: index.html , dashboard.html , style.css , and java files of client & dashboard
 
 
